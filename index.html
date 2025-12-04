@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曉至風起時 | FFXIV 伊弗利特伺服器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-dawn-gold: #E8A849;
+            --color-sunset-coral: #D4785C;
+            --color-twilight-blue: #3A5A7C;
+            --color-deep-night: #1A2634;
+            --color-mist: #F5EDE6;
+            --color-soft-cream: #FDF8F3;
+            --color-warm-white: #FFFAF5;
+            --color-sage: #7A9B8A;
+            --color-text: #2C3E4A;
+            --color-text-light: #5A6B7A;
+            
+            --font-display: 'Noto Serif TC', serif;
+            --font-body: 'Zen Maru Gothic', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-soft-cream);
+            color: var(--color-text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--color-dawn-gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('hero-bg.jpg') center center / cover no-repeat;
+            filter: brightness(0.85);
+            animation: slow-zoom 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes slow-zoom {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(26, 38, 52, 0.3) 0%,
+                rgba(26, 38, 52, 0.1) 40%,
+                rgba(232, 168, 73, 0.15) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            animation: fade-in-up 1.5s ease-out;
+        }
+
+        @keyframes fade-in-up {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .guild-emblem {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: gentle-pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gentle-pulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(232, 168, 73, 0.4));
+            }
+            50% {
+                transform: scale(1.05);
+                filter: drop-shadow(0 0 40px rgba(232, 168, 73, 0.6));
+            }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            color: var(--color-warm-white);
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.15em;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-display);
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            color: var(--color-mist);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            letter-spacing: 0.3em;
+            opacity: 0.9;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: var(--color-warm-white);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 2;
+            opacity: 0.9;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--color-warm-white);
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .scroll-indicator span {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.2em;
+        }
+
+        .scroll-arrow {
+            width: 24px;
+            height: 24px;
+            border-right: 2px solid var(--color-warm-white);
+            border-bottom: 2px solid var(--color-warm-white);
+            transform: rotate(45deg);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            z-index: 100;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(253, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.08);
+            padding: 1rem 3rem;
+        }
+
+        nav.scrolled .nav-link {
+            color: var(--color-text);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--color-warm-white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav.scrolled .nav-logo {
+            color: var(--color-twilight-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--color-warm-white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-dawn-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--color-twilight-blue);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-dawn-gold), var(--color-sunset-coral));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--color-warm-white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 2.2;
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p:first-of-type::first-letter {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            float: left;
+            line-height: 1;
+            margin-right: 0.5rem;
+            color: var(--color-dawn-gold);
+        }
+
+        .info-cards {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--color-soft-cream);
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--color-dawn-gold);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(232, 168, 73, 0.15);
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--color-sunset-coral);
+            letter-spacing: 0.15em;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-value {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--color-twilight-blue);
+        }
+
+        /* Welcome Section */
+        .welcome {
+            background: linear-gradient(180deg, var(--color-soft-cream) 0%, var(--color-mist) 100%);
+        }
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .welcome-card {
+            background: var(--color-warm-white);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 60px rgba(0, 0, 0, 0.06);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-dawn-gold), var(--color-sunset-coral), var(--color-sage));
+        }
+
+        .welcome-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 80px rgba(232, 168, 73, 0.15);
+        }
+
+        .welcome-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-card-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--color-twilight-blue);
+            margin-bottom: 1rem;
+        }
+
+        .welcome-card-text {
+            color: var(--color-text-light);
+            line-height: 1.9;
+        }
+
+        .welcome-card-text ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .welcome-card-text li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .welcome-card-text li::before {
+            content: '◦';
+            position: absolute;
+            left: 0;
+            color: var(--color-dawn-gold);
+        }
+
+        /* Style Section */
+        .style {
+            background: var(--color-twilight-blue);
+            color: var(--color-warm-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .style::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .style .section-title {
+            color: var(--color-warm-white);
+        }
+
+        .style-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .style-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .style-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: scale(1.02);
+        }
+
+        .style-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .style-text {
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .style-quote {
+            max-width: 800px;
+            margin: 4rem auto 0;
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            line-height: 2.2;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Checkmarks Section */
+        .checkmarks {
+            background: var(--color-warm-white);
+        }
+
+        .checkmark-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .checkmark-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, rgba(232, 168, 73, 0.1), rgba(122, 155, 138, 0.1));
+            border-radius: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        .checkmark-item:hover {
+            transform: scale(1.05);
+        }
+
+        .checkmark-icon {
+            color: var(--color-sage);
+            font-size: 1.3rem;
+        }
+
+        .checkmark-text {
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Rules Section */
+        .rules {
+            background: var(--color-mist);
+        }
+
+        .rules-content {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--color-warm-white);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .rule-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px dashed rgba(58, 90, 124, 0.2);
+        }
+
+        .rule-item:last-child {
+            border-bottom: none;
+        }
+
+        .rule-item p {
+            color: var(--color-text-light);
+            line-height: 1.9;
+        }
+
+        .rule-highlight {
+            display: inline-block;
+            background: linear-gradient(120deg, rgba(232, 168, 73, 0.2) 0%, rgba(232, 168, 73, 0.2) 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        .rule-note {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(122, 155, 138, 0.1), rgba(58, 90, 124, 0.1));
+            border-radius: 12px;
+            font-family: var(--font-display);
+            color: var(--color-twilight-blue);
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* Join Section */
+        .join {
+            background: linear-gradient(180deg, var(--color-soft-cream) 0%, var(--color-warm-white) 100%);
+            text-align: center;
+        }
+
+        .join-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .join-method {
+            padding: 2.5rem;
+            background: var(--color-warm-white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .join-method:hover {
+            transform: translateY(-5px);
+        }
+
+        .join-method-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-dawn-gold), var(--color-sunset-coral));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0 auto 1.5rem;
+        }
+
+        .join-method-text {
+            color: var(--color-text-light);
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            display: inline-block;
+            background: var(--color-twilight-blue);
+            color: var(--color-warm-white);
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        .discord-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #5865F2, #7289DA);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.4);
+        }
+
+        .discord-icon {
+            font-size: 1.2rem;
+        }
+
+        .join-note {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(232, 168, 73, 0.1);
+            border-radius: 16px;
+            color: var(--color-text-light);
+            line-height: 2;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-deep-night);
+            color: var(--color-mist);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--color-dawn-gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-size: 1rem;
+            opacity: 0.7;
+            margin-bottom: 2rem;
+            letter-spacing: 0.2em;
+        }
+
+        .footer-divider {
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-dawn-gold), transparent);
+            margin: 2rem auto;
+        }
+
+        .footer-credits {
+            font-size: 0.85rem;
+            opacity: 0.5;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                letter-spacing: 0.08em;
+            }
+
+            .hero-subtitle {
+                letter-spacing: 0.15em;
+            }
+
+            .welcome-card {
+                padding: 2rem;
+            }
+
+            .rules-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">曉至風起時</a>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-link">關於我們</a></li>
+                <li><a href="#welcome" class="nav-link">歡迎加入</a></li>
+                <li><a href="#style" class="nav-link">公會風格</a></li>
+                <li><a href="#join" class="nav-link">如何加入</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="guild-emblem">🌅</div>
+            <h1 class="hero-title">曉至風起時</h1>
+            <p class="hero-subtitle">FINAL FANTASY XIV — 伊弗利特伺服器</p>
+            <p class="hero-tagline">
+                在風起的清晨，有個地方等你慢慢走<br>
+                不必一直追趕，也不必一個人跑完全部
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <span>向下探索</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-icon">🏠</div>
+                <h2 class="section-title">關於《曉至風起時》</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <p>艾歐澤亞的旅人們大家好！我們是伊弗利特伺服器的小型休閒公會。如果你想找一個聊天不吵、步調不快、能按照自己的節奏走劇情的地方——那你也許會喜歡這裡。</p>
+                    <p>我們不是熱鬧到會讓人喘不過氣的大型 FC，更像是在曉光要升起、微風剛吹來時，能讓你先把背包放下、再慢慢出發的小小據點。</p>
+                </div>
+                <div class="info-cards fade-in">
+                    <div class="info-card">
+                        <div class="info-label">伺服器</div>
+                        <div class="info-value">伊弗利特 Ifrit</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">公會性質</div>
+                        <div class="info-value">休閒 · 輕社交</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">公會規模</div>
+                        <div class="info-value">11/30 新成立，慢慢招募中</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">成員組成</div>
+                        <div class="info-value">休閒玩家與上班族為主</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome" id="welcome">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-icon">🌱</div>
+                <h2 class="section-title">我們歡迎這樣的你</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="welcome-grid">
+                <div class="welcome-card fade-in">
+                    <div class="welcome-card-icon">🆕</div>
+                    <h3 class="welcome-card-title">新手、豆芽玩家</h3>
+                    <div class="welcome-card-text">
+                        <ul>
+                            <li>剛入坑、還在尋找方向感</li>
+                            <li>想慢慢看劇情，不喜歡被催</li>
+                            <li>副本機制不熟沒關係，我們可以一起摸索</li>
+                        </ul>
+                        <p style="margin-top: 1rem;">在曉至，問問題本來就很正常，沒有人會因為你慢、不熟機制就給壓力。</p>
+                    </div>
+                </div>
+                <div class="welcome-card fade-in">
+                    <div class="welcome-card-icon">🔁</div>
+                    <h3 class="welcome-card-title">回鍋玩家</h3>
+                    <div class="welcome-card-text">
+                        <p>若你是國際服的老光戰，想來繁中服重新開始，你也可以把這裡當新的落腳點。</p>
+                        <p style="margin-top: 1rem;">無論是想補劇情、休息一下，或只是想找個地方偶爾聊聊，都很適合。</p>
+                    </div>
+                </div>
+                <div class="welcome-card fade-in">
+                    <div class="welcome-card-icon">🙌</div>
+                    <h3 class="welcome-card-title">輕社交的休閒玩家</h3>
+                    <div class="welcome-card-text">
+                        <ul>
+                            <li>不喜歡太過吵鬧的公會頻</li>
+                            <li>偏向小圈、慢熟、自然互動</li>
+                            <li>有話題就一起聊，沒話也沒關係</li>
+                        </ul>
+                        <p style="margin-top: 1rem;">想當安靜旅人、偶爾靠在火堆旁聽大家聊天也完全可以。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkmarks Section -->
+    <section class="checkmarks">
+        <div class="section-container">
+            <div class="checkmark-container fade-in">
+                <div class="checkmark-item">
+                    <span class="checkmark-icon">✓</span>
+                    <span class="checkmark-text">不強迫開麥</span>
+                </div>
+                <div class="checkmark-item">
+                    <span class="checkmark-icon">✓</span>
+                    <span class="checkmark-text">不強迫加 DC</span>
+                </div>
+                <div class="checkmark-item">
+                    <span class="checkmark-icon">✓</span>
+                    <span class="checkmark-text">不強迫參加活動</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Style Section -->
+    <section class="style" id="style">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-icon">🍃</div>
+                <h2 class="section-title">公會風格</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="style-list">
+                <div class="style-item fade-in">
+                    <span class="style-icon">🌱</span>
+                    <span class="style-text"><strong>新手與回鍋友善</strong><br>慢慢玩就好</span>
+                </div>
+                <div class="style-item fade-in">
+                    <span class="style-icon">💬</span>
+                    <span class="style-text"><strong>輕社交</strong><br>擅長聊天或安靜做事都行</span>
+                </div>
+                <div class="style-item fade-in">
+                    <span class="style-icon">⚖️</span>
+                    <span class="style-text"><strong>尊重生活</strong><br>工作、讀書、家庭永遠比較重要</span>
+                </div>
+                <div class="style-item fade-in">
+                    <span class="style-icon">🕊️</span>
+                    <span class="style-text"><strong>無上線壓力</strong><br>不會有人盯你是否每天出現</span>
+                </div>
+                <div class="style-item fade-in">
+                    <span class="style-icon">☮️</span>
+                    <span class="style-text"><strong>和平友善</strong><br>不拉仇恨、不製造戾氣</span>
+                </div>
+            </div>
+            <div class="style-quote fade-in">
+                我們希望的是：你上線時，看到 FC 頻有熟悉的名字，<br>
+                知道「如果想找人一起跑點什麼」，會有人回應；<br>
+                而如果你只想靜靜做事，曉至也會像清晨吹過的那陣風，<br>
+                安安穩穩地陪著你。
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section class="rules" id="rules">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-icon">⏰</div>
+                <h2 class="section-title">出勤規範</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="rules-content fade-in">
+                <div class="rule-item">
+                    <p>超過 <span class="rule-highlight">7 天</span> 未上線又聯繫不上，且公會人數已滿的情況下，會將您請出，以保留位置給需要的人。</p>
+                </div>
+                <div class="rule-item">
+                    <p>若生活有事情要忙，只要 <span class="rule-highlight">提前講一聲</span>，我們就會幫你留位置。</p>
+                </div>
+                <div class="rule-note">
+                    我們在意的不是你上線幾天，<br>
+                    而是你願不願意把這裡當一個可以「回來的地方」。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section class="join" id="join">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-icon">📩</div>
+                <h2 class="section-title">如何加入</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="join-methods">
+                <div class="join-method fade-in">
+                    <div class="join-method-number">1</div>
+                    <p class="join-method-text">
+                        加入我們的 Discord 伺服器<br>
+                        <a href="https://discord.gg/5xasUbJrgX" target="_blank" class="discord-btn">
+                            <span class="discord-icon">💬</span> 點此加入 Discord
+                        </a>
+                    </p>
+                </div>
+                <div class="join-method fade-in">
+                    <div class="join-method-number">2</div>
+                    <p class="join-method-text">
+                        或於 Discord 內私訊<br>
+                        <span class="contact-info">會長 dearjuly0714</span><br>
+                        <span class="contact-info">招募官 .xiaoguai</span>
+                    </p>
+                </div>
+            </div>
+            <div class="join-note fade-in">
+                <p>會長自己也是半生不熟的半新手光戰，也還在摸索、學習、努力把這個小家維持得舒服一些。如果哪裡做得不夠好，也還請各位多多指教。</p>
+                <p style="margin-top: 1rem; font-family: var(--font-display); color: var(--color-twilight-blue);">
+                    如果你也想找一個安穩、節奏剛好的地方——<br>
+                    歡迎你來到《曉至風起時》。<br>
+                    <strong>等風起，也等你一起出發。</strong> 🌅
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">曉至風起時</div>
+        <p class="footer-tagline">等風起，也等你一起出發</p>
+        <div class="footer-divider"></div>
+        <p class="footer-credits">FINAL FANTASY XIV © SQUARE ENIX CO., LTD.</p>
+    </footer>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Navbar scroll effect
+        function handleNavScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        // Fade in on scroll
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            const windowHeight = window.innerHeight;
+
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            handleScrollAnimations();
+        });
+
+        window.addEventListener('scroll', () => {
+            handleNavScroll();
+            handleScrollAnimations();
+        });
+    </script>
+</body>
+</html>
